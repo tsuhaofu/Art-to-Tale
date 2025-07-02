@@ -24,6 +24,9 @@ Art to Tale is a Gradio-based web application that turns uploaded images into cr
 - `transformers`
 - `gradio`
 - `Pillow`
+- `Pytorch`
+- `torchvision`
+- `huggingface_hub`
 
 Install dependencies:
 
