@@ -31,8 +31,6 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-> You may also need `torch`. Refer to [https://pytorch.org/get-started/locally](https://pytorch.org/get-started/locally) for installation help.
-
 ---
 
 ## Configuration
@@ -45,8 +43,6 @@ class AppConfig:
     title = "Art to Tale"
     theme = "freddyaboulton/dracula_revamped"
     css = "style.css"
-    HF_TOKEN = "your_hf_token"
-    I2T_API_URL = "https://api-inference.huggingface.co/models/Salesforce/blip-image-captioning-large"
 ```
 
 ---
