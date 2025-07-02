@@ -83,10 +83,8 @@ def create_interface():
     
         submit_button.click(
             fn=model.generate_story,
-            #inputs=[image, genre, style, word_count, creativity],
             inputs=[image, word_count, creativity],
             outputs=[story],
-            #outputs=[story, max_count, curr_count, available_count],
         )
         clear_button.click(
             fn=clear, inputs=[], outputs=[image, word_count, creativity, story]
