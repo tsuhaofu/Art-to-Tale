@@ -1,7 +1,10 @@
+
 # Art to Tale
 
 **Transform artwork into short, AI-generated stories.**  
 Art to Tale is a Gradio-based web application that turns uploaded images into creative narratives using a fine-tuned image captioning model.
+
+> **Inspired by:** [pic-to-story by sssingh](https://github.com/sssingh/pic-to-story/tree/main)
 
 ---
 
@@ -26,4 +29,58 @@ Install dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+> You may also need `torch`. Refer to [https://pytorch.org/get-started/locally](https://pytorch.org/get-started/locally) for installation help.
+
+---
+
+## Configuration
+
+Settings are defined in `config.py` using a `dataclass`:
+
+```python
+@dataclass
+class AppConfig:
+    title = "Art to Tale"
+    theme = "freddyaboulton/dracula_revamped"
+    css = "style.css"
+    HF_TOKEN = "your_hf_token"
+    I2T_API_URL = "https://api-inference.huggingface.co/models/Salesforce/blip-image-captioning-large"
+```
+
+---
+
+## Running the App
+
+Launch the app locally:
+
+```bash
+python app.py
+```
+
+This will start a Gradio server and open the interface in your browser.
+
+---
+
+## How It Works
+
+1. The user uploads an image.
+2. A Hugging Face BLIP model generates a caption or story.
+3. Word count and creativity are adjustable via sliders.
+4. The result is displayed in a text field.
+
+---
+
+## Project Structure
+
+```
+.
+├── app.py                # Gradio app logic
+├── model.py              # Image caption generation
+├── config.py             # Application settings
+├── style.css             # Custom CSS (optional)
+├── requirements.txt      # Project dependencies
+└── data/
+    └── example images 
 ```
