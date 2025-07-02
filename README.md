@@ -36,6 +36,20 @@ pip install -r requirements.txt
 
 ---
 
+## Model
+
+Art to Tale uses the **BLIP (Bootstrapped Language Image Pretraining)** model architecture for generating descriptive captions and stories from images.
+
+The current model used:
+- **Model:** [`Sof22/image-caption-large-copy`](https://huggingface.co/Sof22/image-caption-large-copy)
+- **Based on:** `Salesforce/blip-image-captioning-large`
+- **Hosted on:** Hugging Face Model Hub
+
+This model takes an image input and generates a descriptive, human-like caption using a vision-language transformer.  
+Output quality is influenced by the **word count** and **creativity index** settings in the app.
+
+---
+
 ## Configuration
 
 Settings are defined in `config.py` using a `dataclass`:
