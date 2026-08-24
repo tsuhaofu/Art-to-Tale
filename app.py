@@ -95,6 +95,5 @@ def create_interface():
 
 
 if __name__ == "__main__":
-    # Initialize the database
     app = create_interface()
     app.launch(share=True)
