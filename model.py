@@ -1,4 +1,3 @@
-from config import app_config
 from transformers import BlipProcessor, BlipForConditionalGeneration
 from PIL import Image
 import io
