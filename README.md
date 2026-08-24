@@ -1,8 +1,15 @@
 
 # Art to Tale 🎨📖
 
-**Transform artwork into short, AI-generated stories.**  
-Art to Tale is a Gradio-based web application that turns uploaded images into creative narratives using a fine-tuned image captioning model.
+**Turn artwork into a description — story generation still to come.**  
+Art to Tale is a Gradio web application that generates a caption for an uploaded image
+using a pre-trained BLIP model.
+
+> **Known gap:** the narrative step is not implemented. `generate_story()` in `model.py`
+> returns the caption unchanged, so the app currently outputs a single descriptive line
+> rather than a story. The upstream project this is based on used an OpenAI call to turn
+> the caption into prose; that dependency was removed here and nothing has replaced it
+> yet. Adding a local generation step is the intended next piece of work.
 
 > **Inspired by:** [pic-to-story by sssingh](https://github.com/sssingh/pic-to-story/tree/main)
 
