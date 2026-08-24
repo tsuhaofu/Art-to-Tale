@@ -18,7 +18,7 @@ using a pre-trained BLIP model.
 ## Features
 
 - Upload any image to inspire a story  
-- Adjustable story length (30–200 words)  
+- Generation length control (30–200) — passed to the model as a token cap, not a word count  
 - Creativity index to shape tone and language  
 - Dark mode support  
 - Built with Hugging Face’s BLIP model and Gradio interface  
@@ -34,6 +34,10 @@ using a pre-trained BLIP model.
 - `Pytorch`
 - `torchvision`
 - `huggingface_hub`
+- `python-dotenv` — listed in `requirements.txt` but not currently imported
+
+Pinned to Gradio 3 (`gradio==3.45.2`). The interface uses the Gradio 3 `_js=` argument,
+renamed to `js=` in Gradio 4, so the app will not run unchanged on Gradio 4 or later.
 
 Install dependencies:
 
@@ -45,15 +49,17 @@ pip install -r requirements.txt
 
 ## Model
 
-Art to Tale uses the **BLIP (Bootstrapped Language Image Pretraining)** model architecture for generating descriptive captions and stories from images.
+Art to Tale uses the **BLIP (Bootstrapped Language Image Pretraining)** architecture to generate a descriptive caption from an image.
 
 The current model used:
 - **Model:** [`Sof22/image-caption-large-copy`](https://huggingface.co/Sof22/image-caption-large-copy)
 - **Based on:** `Salesforce/blip-image-captioning-large`
 - **Hosted on:** Hugging Face Model Hub
 
-This model takes an image input and generates a descriptive, human-like caption using a vision-language transformer.  
-Output quality is influenced by the **word count** and **creativity index** settings in the app.
+This model takes an image and generates a descriptive caption using a vision-language
+transformer. The **creativity index** sets the sampling temperature. The **length**
+slider sets `max_length` on the generation call, which counts tokens rather than words —
+BLIP captions are short, so raising it has limited effect.
 
 ---
 
@@ -95,9 +101,9 @@ You can open either URL in your browser to interact with the app.
 ## How It Works
 
 1. The user uploads an image.
-2. A Hugging Face BLIP model generates a caption or story.
+2. A Hugging Face BLIP model generates a caption.
 3. Word count and creativity are adjustable via sliders.
-4. The result is displayed in a text field.
+4. The caption is displayed in a text field.
 
 ---
 
