@@ -57,7 +57,7 @@ Settings are defined in `config.py` using a `dataclass`:
 ```python
 @dataclass
 class AppConfig:
-    title = "Art to Tale"
+    title = "Art to Tale Generator"
     theme = "freddyaboulton/dracula_revamped"
     css = "style.css"
 ```
@@ -103,6 +103,6 @@ You can open either URL in your browser to interact with the app.
 ├── config.py             # Application settings
 ├── style.css             # Custom CSS (optional)
 ├── requirements.txt      # Project dependencies
-└── data/
+└── examples/
     └── example images 
 ```
