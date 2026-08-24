@@ -3,7 +3,9 @@ import model
 from config import app_config
 
 def clear():
-    return None, 50, 0.7, None, None
+    # Must return exactly as many values as the wired outputs:
+    # [image, word_count, creativity, story]
+    return None, 50, 0.7, None
 
 
 def create_interface():
